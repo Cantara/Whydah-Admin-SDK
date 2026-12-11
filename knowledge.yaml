@@ -41,6 +41,92 @@ units:
     type: component
     description: "Role and group management — assign, remove, and list user roles."
 
+# Repo-specific skills (kind: skill, SPEC.md §4.3 "kind: skill", v0.26+). These units
+# use the current spec's field names (path/kind/intent/scope/audience/triggers), which
+# differ from the type/description fields the units above use — see
+# whydah-admin-sdk-kcp-self-manifest-drift for why this manifest is already inconsistent
+# with itself; not resolved here, only not compounded further.
+  - id: skill-command-authoring-pattern
+    path: .claude/skills/whydah-admin-sdk-command-authoring-pattern/SKILL.md
+    kind: skill
+    intent: "What is the shared authoring template for this repo's ~30 Command classes — two-constructor convention, getTargetPath(), dealWithRequestBeforeSend(), and the log-only token validation?"
+    scope: project
+    audience: [agent, developer]
+    triggers: [command, CommandXxx, adminapi, getTargetPath, dealWithRequestBeforeSend]
+    load_eligible: true
+
+  - id: skill-environment-override-mechanism
+    path: .claude/skills/whydah-admin-sdk-environment-override-mechanism/SKILL.md
+    kind: skill
+    intent: "Why does EnvironmentService silently fail to override real process environment variables, and what should be used instead for IAM_MODE/ApplicationMode in tests?"
+    scope: project
+    audience: [agent, developer]
+    triggers: [EnvironmentService, IAM_MODE, ApplicationMode, environment override, test setup]
+    load_eligible: true
+
+  - id: skill-kcp-self-manifest-drift
+    path: .claude/skills/whydah-admin-sdk-kcp-self-manifest-drift/SKILL.md
+    kind: skill
+    intent: "Why do llms.txt and knowledge.yaml disagree on the authoritative KCP manifest/version for this repo, and which one should an agent trust?"
+    scope: project
+    audience: [agent, developer]
+    triggers: [knowledge.yaml, llms.txt, KCP manifest, sign-kcp, drift, version]
+    load_eligible: true
+
+  - id: skill-release-and-dependency-chain
+    path: .claude/skills/whydah-admin-sdk-release-and-dependency-chain/SKILL.md
+    kind: skill
+    intent: "How does this repo get released, and how does a Whydah-Java-SDK release cascade into whydah.sdk.version through the two uncoordinated automations?"
+    scope: project
+    audience: [agent, developer]
+    triggers: [release, maven-release-plugin, Jenkins, whydah.sdk.version, Renovate, chain-release]
+    load_eligible: true
+
+  - id: skill-session-bootstrap-singleton
+    path: .claude/skills/whydah-admin-sdk-session-bootstrap-singleton/SKILL.md
+    kind: skill
+    intent: "How do BaseAdminWhydahServiceClient's constructors share one classloader-wide static session field, and what breaks when two clients are built with different credentials in the same JVM?"
+    scope: project
+    audience: [agent, developer]
+    triggers: [BaseAdminWhydahServiceClient, static, singleton, session bootstrap, wrong endpoint]
+    load_eligible: true
+
+  - id: skill-sms-target365-integration
+    path: .claude/skills/whydah-admin-sdk-sms-target365-integration/SKILL.md
+    kind: skill
+    intent: "How does CommandSendSMSToUserTarget365 differ from every other Command class — vendor auth, HTTP 201 handling, and Norway-biased phone normalization?"
+    scope: project
+    audience: [agent, developer]
+    triggers: [SMS, Target365, Strex, CommandSendSMSToUserTarget365, phone normalization]
+    load_eligible: true
+
+  - id: skill-systest-harness
+    path: .claude/skills/whydah-admin-sdk-systest-harness/SKILL.md
+    kind: skill
+    intent: "What does AdminSystemTestBaseConfig set up by default — hardcoded credentials, remote dev-environment target, and disabled TLS validation — and when is that unsafe to reuse?"
+    scope: project
+    audience: [agent, developer]
+    triggers: [AdminSystemTestBaseConfig, systest, whydahdev.cantara.no, SSLTool, TLS]
+    load_eligible: true
+
+  - id: skill-user-role-upsert-workflow
+    path: .claude/skills/whydah-admin-sdk-user-role-upsert-workflow/SKILL.md
+    kind: skill
+    intent: "How does updateOrCreateUserApplicationRoleEntry sequence find-app/find-role/create-or-update, and why does it deliberately skip re-fetching the user token afterward?"
+    scope: project
+    audience: [agent, developer]
+    triggers: [updateOrCreateUserApplicationRoleEntry, role upsert, user token refresh]
+    load_eligible: true
+
+  - id: skill-admin-user-session-renewal-scheduler
+    path: .claude/skills/whydah-admin-user-session-renewal-scheduler/SKILL.md
+    kind: skill
+    intent: "How does WhydahAdminUserSession's constructor-started background renewal thread work, why is it never shut down, and what's the retry/backoff bug that can silently freeze renewals?"
+    scope: project
+    audience: [agent, developer]
+    triggers: [WhydahAdminUserSession, renewal scheduler, background thread, renewWhydahUserSession, retry, backoff]
+    load_eligible: true
+
 # Serving Endpoint Binding (KCP SPEC v0.26 §3.12): authoritative manifest URL
 # and authorized MCP representative. Ignored by pre-0.26 verifiers.
 serving:
