@@ -75,8 +75,9 @@ if (!hasActiveSession()) {
 
 Trace it: `n` goes 0→1→2→3→4; at `n==4` the `n > 3` branch fires,
 `resetApplicationSession()` is called, and **`n` is reset to `0` inside the
-body**, right before the `for` loop's own `n++` runs. So `n` cycles
-`0,1,2,3,4,0,1,2,3,4,...` forever — it can never reach `7`. The loop's exit
+body** — but the `for` loop's own `n++` still runs right after, so the next
+value entering the body is `1`, not `0`. So after the first pass `n` cycles
+`1,2,3,4,1,2,3,4,...` forever — it can never reach `7`. The loop's exit
 condition is `n < 7 || hasActiveSession()`, which only becomes `false` when
 **both** `n >= 7` **and** `hasActiveSession()` is `false` at the same check —
 and `n` never reaches 7. As written, this is an **unconditional infinite

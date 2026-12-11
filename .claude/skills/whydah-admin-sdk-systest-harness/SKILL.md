@@ -19,7 +19,7 @@ public static void setup() {
 }
 ```
 
-20+ test classes under `src/test/java/net/whydah/sso/{usecases,commands/adminapi/...}`
+19 test classes under `src/test/java/net/whydah/sso/{usecases,commands/adminapi/...}`
 follow this exact pattern (`AddUserRoleTest`, `CommandGetUserTest`,
 `CommandSearchForApplicationsTest`, `WhydahAdminUserSessionTest`, …).
 

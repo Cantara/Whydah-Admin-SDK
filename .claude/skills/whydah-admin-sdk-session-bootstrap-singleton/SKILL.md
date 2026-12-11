@@ -46,7 +46,7 @@ were ignored.
 `getWAS()` (line 148-150) just returns the static field, but most of the class's own methods read
 the bare `was` field directly rather than going through any instance-scoped accessor:
 `ensureActiveAppToken()` (170-201), `isApplicationTokenIdValid()` (166), `getMyAppTokenID()` /
-`getMyAppTokenXml()` (216, 220), `getUserTokenByUserTicket()` (236), `getUserTokenByPin()` (253),
+`getMyAppTokenXml()` (216, 220), `getUserTokenByPin()` (253),
 `getApplicationList()` (368), `updateOrCreateUserApplicationRoleEntry()` (393), etc. So the bug
 surface isn't "don't call `getWAS()` carelessly" — practically every operational method on a second
 instance is quietly operating against the *first* instance's application identity and token.
